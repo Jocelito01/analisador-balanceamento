@@ -25,10 +25,13 @@ def Planilha(arquivo_entrada, data_inicio=None, data_fim=None):
     grupos_por_rotor = defaultdict(list)
 
     # 1. Ler e limpar o cabeçalho
-    with open(arquivo_entrada, encoding='utf-8') as f_in:
+    with open(arquivo_entrada, encoding='utf-8-sig') as f_in:
         header_line = f_in.readline()
-        # Remove aspas e espaços dos nomes das colunas para garantir que 'Time' seja encontrado
-        cleaned_header = [h.strip().replace('"', '') for h in header_line.split(',')]
+        # Normaliza aspas, espaços e o ponto central da unidade g·mm para gmm.
+        cleaned_header = [
+            h.replace('"', '').replace('·', '').strip()
+            for h in header_line.split(',')
+        ]
         linhas_restantes = f_in.readlines()
 
     # 2. Preparar CSV em memória
